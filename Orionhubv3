@@ -1,0 +1,140 @@
+local NullLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/ginzuss/nullui/refs/heads/main/NullUI.lua"))()
+
+local Window = NullLib:CreateWindow({
+    Name = "Orionhub",
+    Title = "Orionhub",
+    Subtitle = "Bloxfruitpvp",
+    BadgeText = "v2.5",
+    Icon = "rbxassetid://83741259259273", -- u can change it
+    WatermarkIcon = "rbxassetid://131850012741213", -- u can change it too lol
+    ShowHideButtonIcon = "rbxassetid://131850012741213", -- change by string if u want
+    ShowHideButtonSize = 55, -- optional
+    ToggleKey = Enum.KeyCode.B,
+    ConfigFolder = "NullUI",
+    ConfigName = "ExampleConfig",
+    TabPosition = "Bottom",
+    ShowTabTitle = true,
+    WelcomeNotification = true
+})
+
+local MainTab = Window:CreateTab({
+    Name = "Main",
+    Icon = "house",
+    Description = "Some main things"
+})
+
+local MediaTab = Window:CreateTab({
+    Name = "Media",
+    Icon = "image",
+    Description = "Some media things"
+})
+
+local ConfigTab = Window:CreateTab({
+    Name = "Configs",
+    Icon = "settings-2",
+    Description = "Some config things"
+})
+
+local LeftSection = MainTab:CreateSection({
+    Title = "Mazafaka",
+    Description = "blah blah blah",
+    Icon = "sparkles",
+    Side = "Left" -- choose side here Left or Right
+})
+
+Window:Notify({
+    Title = "Success!",
+    Content = "Yay!",
+    Icon = "check",
+    Duration = 4,
+    Color = NullLib.Theme.Good
+})
+
+
+local WalkSpeed = LeftSection:AddSlider({
+    Text = "WalkSpeed",
+    Flag = "WalkSpeed",
+    Min = 16,
+    Max = 100,
+    Default = 32,
+    Callback = function(value)
+        print("WalkSpeed:", value)
+    end
+})
+
+
+local RightSection = MainTab:CreateSection({
+    Title = "ajghwshbhbvergvefe",
+    Description = "blah blah blah",
+    Side = "Right"
+})
+
+local AutoFarm = RightSection:AddToggle({
+    Text = "Auto Farm",
+    Description = "just a toggle lol",
+    Flag = "AutoFarm",
+    Default = false,
+    Callback = function(state)
+        print("Auto Farm:", state)
+    end
+})
+
+
+local MediaSection = MediaTab:CreateSection({
+    Title = "Images & Visuals",
+    Description = "sup broski",
+    Side = "Left"
+})
+
+
+local ConfigSection = ConfigTab:CreateSection({
+    Title = "Configs Manager",
+    Description = "Configs Stuff Here",
+    Side = "Left"
+})
+
+local ThemeSection = ConfigTab:CreateSection({
+    Title = "Themes",
+    Description = "Pick a style preset",
+    Side = "Right"
+})
+
+local BackgroundSection = ConfigTab:CreateSection({
+    Title = "UI Background",
+    Description = "Set custom wallpaper for the UI",
+    Side = "Right"
+})
+
+local RawThemeNames = NullLib:ListThemes()
+local ThemeDisplayToRaw = {}
+local ThemeNames = {}
+for _, rawName in ipairs(RawThemeNames) do
+    local displayName = rawName == "Null" and "Null (Default)" or rawName
+    ThemeDisplayToRaw[displayName] = rawName
+    table.insert(ThemeNames, displayName)
+end
+
+local function getCurrentConfigName()
+    local typed = tostring(ConfigNameBox:Get() or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    if typed ~= "" then Window.ConfigName = typed end
+    return Window.ConfigName
+end
+
+local function refreshConfigList(keepSelection)
+    ConfigList:SetValues(getConfigValues(), keepSelection ~= false)
+end
+
+local AutoloadStatusLabel = ConfigSection:AddLabel("")
+
+refreshAutoloadStatus = function()
+    local state = Window:GetAutoloadState()
+    local configName = state.Config or "none"
+    if state.Enabled and state.Config then
+        AutoloadStatusLabel.Text = "Will autoload: " .. configName
+    else
+        AutoloadStatusLabel.Text = "Will autoload: none"
+    end
+end
+
+
+
